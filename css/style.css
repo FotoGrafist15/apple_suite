@@ -1,0 +1,627 @@
+*{padding: 0; margin: 0; border: 0;}
+*, *:before, *:after{-moz-box-sizing: border-box; -webkit-box-sizing: border-box; box-sizing: border-box;}
+:focus, :active{outline: none;}
+a:focus, a:active{outline: none;}
+nav,footer,header,aside{display: block;}
+html, body{height: 100%; width: 100%; font-style: 100%; line-height: 1; font-style: 14px; -ms-text-size-adjust: 100%; -moz-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;}
+input, button, textarea{font-family: inherit;}
+input::-ms-clear{display:none;}
+button{cursor: pointer;}
+button::-moz-focus-inner{padding: 0;border: 0;}
+a, a:visited{text-decoration: none;}
+a:hover{text-decoration: none;}
+ul li{list-style-type: none;}
+img{vertical-align: top;}
+h1,h2, h3, h4, h5, h6{font-style: inherit; font-weight: 400;}
+
+
+/* @import url('https://fonts.googleapis.com/css2?family=Inter:wght@500&display=swap'); */
+/* @import url('https://fonts.googleapis.com/css2?family=Inter:wght@700&display=swap'); */
+
+/* Статичная верстка */
+
+body {
+    font-family: "Inter", sans-serif;
+    font-weight: 500;
+    color: #000000;
+    font-size: 16px;
+    line-height: 1.2;
+}
+
+.container {
+    max-width: 1220px;
+    padding: 0 10px;
+    margin: 0 auto;
+}
+
+.container_padding {
+    padding: 0;
+}
+
+/* Стартовая страница - начало кода */
+
+.header {
+    top: 0;
+    width: 100%;
+    z-index: -2;
+}
+
+.header__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 40px 0;
+    z-index: 101;
+    top: 0;
+    left: 0;
+    right: 0;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    position: fixed;
+    box-sizing: border-box;
+    transform: scale(1);
+}
+
+.hiddenMenu {
+    opacity: 0;
+    transform: scale(0.8);
+    pointer-events: none;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateY(-20px) scale(0.8);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes slideOut {
+    from {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(-20px) scale(0.8);
+        opacity: 0;
+    }
+}
+
+.logo {
+    z-index: 2;
+    transition: filter 0.3s;
+}
+
+.logo, .menu {
+    padding: 0 5%;
+}
+
+.header__bigImage {
+    padding-top: 50px;
+}
+
+.variation__image {
+    margin: 0 auto;
+    width: 100%;
+}
+
+.menu__list {
+    display: flex;
+    align-items: center;
+    gap: 0 40px;
+    font-weight: 700;
+}
+
+.menu__link {
+    color: #000000;
+}
+
+.menu__btn {
+    padding: 15px 58px;
+    border-radius: 30px;
+    background-color: #000000;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #fff;
+}
+
+/* Меню Бургер */
+
+.menu__burger {
+    margin: 0px auto;
+	width: 28px;
+	height: 30px;
+	position: relative;
+	z-index: 2;
+	overflow: hidden;
+    display: none;
+}
+
+.burger__stripe {
+	width: 28px;
+	height: 4px;
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	background-color: #000000e8;
+	transition: all 0.5s;
+}
+
+.burger__stripe:nth-of-type(2) {
+	top: calc(40% - 5px);
+}
+
+.burger__stripe:nth-of-type(3) {
+	top: calc(60% + 5px);
+}
+
+.menu__burger:hover{
+	cursor: pointer;
+}
+
+.burger__menu {
+    overflow: hidden;
+	position: fixed;
+	top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url(../images/phone.jpg);
+    background-position: 50%;
+    background-size: cover;
+	transition: all 1s;
+	z-index: 100;
+	transform: translateY(-150%);
+	height: 515px;
+	box-shadow: 0 20px 40px 0 rgb(0, 0, 0);
+}
+
+.burger__menu.activeMenu {
+	transform: translateX(0);
+}
+
+.burger__menu::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    backdrop-filter: blur(2px);
+    z-index: -1;
+}
+
+.menu__link.activeMenu {
+    color: #d1d1d1;
+}
+
+.burger__list {
+	max-width: 900px;
+	margin: 0 auto;
+	padding: 0 15px;
+	flex: 1 1 auto;
+    margin-top: 100px;
+}
+
+.burger__item {
+    margin: 40px 0;
+    font-size: 40px;
+    border-bottom: 1px dashed #626262;
+    text-align: center;
+}
+
+.burger__link {
+    color: #2e696b;
+}
+
+.burger__btn {
+    padding: 15px 58px;
+    border-radius: 30px;
+    background-color: #43657f;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #fff;
+    font-size: 42px;
+    margin-top: 30px;
+    border-bottom: 0px solid #000000;
+}
+
+.burger__item:last-child {
+    border-bottom: 0px solid #000000;
+}
+
+.burger__overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgb(255, 255, 255);
+    z-index: 99;
+    display: none;
+}
+
+/* Стартовая страница - конец кода */
+
+/* Цвета наушников - вторая страница */
+
+.colour {
+    padding: 160px 0;
+    overflow: hidden;
+}
+
+.colour__wrapper {
+    margin-bottom: 80px;
+}
+
+.subtitle {
+    text-align: center;
+    font-weight: 900;
+    font-size: clamp(35px, 7vw, 68px);
+    color: #000000;
+    margin-bottom: 25px;
+}
+
+.colour__subtitle {
+    margin-bottom: 20px;
+}
+
+.subtitle_little {
+    font-size: 34px;
+}
+
+.colour__text {
+    text-align: center;
+    font-size: 21px;
+    font-weight: 100;
+}
+
+.colour__card {
+    display: flex;
+}
+
+.card__wrapper {
+    border-radius: 7%;
+    border: 1px solid #878787;
+    width: clamp(260px, 12vw, 420px);
+    margin: 0 25px;
+    transition: all 0.8s;
+}
+
+.card__image {
+    width: 100%;
+    padding: 17%;
+}
+
+.card__wrapper:hover {
+    transition: all 0.8s;
+    cursor: pointer;
+    box-shadow: 0px 0px 10px 4px #89b8ff;
+}
+
+.composition {
+    padding-bottom: 200px;
+    overflow: hidden;
+}
+
+.composition__wrapper {
+    margin: 0 auto;
+    margin: 0 165px;
+}
+
+.text__description {
+    text-align: center;
+    margin-bottom: 50px;
+    font-size: clamp(12px, 3vw, 21px);
+    font-weight: 100;
+}
+
+.composition__description {
+    display: flex;
+    flex-direction: row;
+}
+
+.composition__info {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    font-size: clamp(12px, 3vw, 24px);
+    font-weight: 100;
+}
+
+.composition__text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    margin: auto;
+}
+
+.composition__block-image {
+    /* width: 23em; */
+}
+
+.composition__image {
+    height: 100%;
+    width: inherit;
+}
+
+.info__description {
+    margin: 40px 0;
+    margin-right: 40%;
+}
+
+.info__description:last-child {
+    margin-bottom: 0;
+}
+
+.composition__slider {
+    width: 100%;
+    height: 425px;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    display: none;
+}
+
+#slideText {
+    text-align: center;
+    margin: 3%;
+    font-size: 1.2em;
+}
+
+.button {
+    color: black;
+    font-size: 20px;
+    padding: 10px;
+    background-color: #cbdaeb;
+    border-radius: 36%;
+    border: 11px #2b5067 inset;
+}
+
+.button__left {
+    left: 10px;
+}
+
+.button__right {
+    right: 10px;
+}
+
+@media (min-width: 720px) {
+    .composition__slider {
+        display: none; 
+    }
+
+}
+
+/* вторая страница - конец кода */
+
+.battery {
+    background-color: #FAFAFA;
+    padding: 80px 0;
+}
+
+.battery__description {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.battery__block-image {
+    width: clamp(350px, 59vw, 600px);
+    margin: 0 auto;
+}
+
+.hours {
+    padding: 90px 0;
+    background-color: #FAFAFA;
+}
+
+.hours__numb {
+    color: #000000;
+    font-size: 190px;
+    font-weight: 900;
+    text-align: center;
+}
+
+.hours__description {
+    text-align: center;
+    width: 400px;
+    margin: 0 auto;
+    width: clamp(350px, 12vw, 400px);
+}
+
+.audio__block {
+    position: relative;
+}
+
+.audio__image {
+    width: 100%;
+    display: block;
+    position: relative;
+}
+
+.wave__image {
+    width: 100%;
+    top: 37%;
+    display: block;
+    position: absolute;
+}
+
+
+.footer {
+    background-color: #000000;
+    padding: 200px 0 30px 0;
+}
+
+.footer__contacts {
+    color: #fff;
+    text-align: center;
+    font-size: 18px;
+    margin-bottom: 50px;
+}
+
+.contacts__text {
+    margin: 20px 0;
+
+}
+
+.contacts__tel {
+    margin: 20px 0;
+
+}
+
+.footer__info {
+    display: flex;
+    flex-direction: row;
+}
+
+.menu__info {
+    color: #fff;
+    font-size: clamp(6px, 2vw, 18px);
+    margin: 0 auto;
+}
+
+/* Адаптивная верстка */
+
+@media (max-width:1300px){
+
+	.container{
+        padding: 0 20px;
+	}
+
+    .colour__card{
+		display: flex;
+        flex-direction: column;
+        align-items: center;
+	}
+
+    .card__wrapper {
+        margin: 20px;
+    }
+}
+
+@media (max-width:1200px){
+
+    .subtitle_little {
+        font-size: 34px;
+    }
+
+	.colour__text{
+		font-size: 19px;
+	}
+
+}
+
+@media (max-width:1100px) {
+
+    .composition__wrapper {
+        margin: 0 auto;
+    }
+
+}
+
+@media (max-width:967px){
+
+    .menu__burger {
+        display: block;
+    }
+    .menu__list {
+        display: none;
+    }
+
+    .burger__overlay.active {
+        display: block;
+    }
+
+    .subtitle_little {
+        font-size: 32px;
+    }
+
+	.colour__text{
+		font-size: 16px;
+	}
+
+    .battery__description {
+        font-size: 16px;
+    }
+
+    .hours__numb {
+        font-size: 149px;
+    }
+
+}
+
+
+@media (max-width:720px){
+
+    .colour {
+        padding: 160px 0;
+        overflow: hidden;
+    }
+    
+    .colour__wrapper {
+        margin-bottom: 80px;
+    }
+    
+    .colour__subtitle {
+        margin-bottom: 20px;
+    }
+    
+    .subtitle_little {
+        font-size: 34px;
+    }
+    
+    .colour__text {
+        text-align: center;
+        font-size: 21px;
+        font-weight: 100;
+    }
+    
+    .colour__card {
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .colour__block {
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .card__wrapper {
+        width: clamp(260px, 12vw, 320px);
+    }
+
+    .composition__image {
+        filter: blur(2px);
+    }
+
+    .composition__block-image {
+        position: absolute;
+        left: 0;
+        right: 0;
+        margin: auto 0;
+        background-color: #f5f5f7;
+        z-index: -20;
+        text-align: center;
+    }
+
+    .text__description {
+        margin: 40px 60px;
+    }
+}
+
+.show-prev-btn {
+    width: 40px;
+    height: 40px;
+    background-color: #ac0808;
+}
+
+.show-next-btn {
+    width: 40px;
+    height: 40px;
+    background-color: #d00f0f;
+}
